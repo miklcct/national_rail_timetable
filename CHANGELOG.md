@@ -1,3 +1,6 @@
+## [3.3.0] - 2026-08-24
+* Show the train ID in the departure board
+
 ## [3.2.1] - 2026-08-12
 * Fix the station list
 

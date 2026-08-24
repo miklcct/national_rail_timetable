@@ -37,6 +37,7 @@ if ($query->timeType->isArrival()) {
 ?>
         <tr>
             <th>STP</th>
+            <th>ID</th>
             <th>Time</th>
             <th></th>
             <th>Pl.</th>
@@ -50,11 +51,11 @@ if ($query->timeType->isArrival()) {
 <?php
 if ($query->timeType->isArrival()) {
 ?>
-        <tr><th colspan="8"><a href="<?= $this->getDayOffsetLink(-1) ?>">Previous day</a></th></tr>
+        <tr><th colspan="9"><a href="<?= $this->getDayOffsetLink(-1) ?>">Previous day</a></th></tr>
 <?php
 } else {
 ?>
-        <tr><th colspan="8"><a href="<?= $this->getDayOffsetLink(1) ?>">Next day</a></th></tr>
+        <tr><th colspan="9"><a href="<?= $this->getDayOffsetLink(1) ?>">Next day</a></th></tr>
 <?php
 }
 ?>
@@ -87,6 +88,7 @@ foreach ($query->timeType->isArrival() ? array_reverse($this->board->calls, true
 ?>
         <tr class="<?= implode(' ', [$h % 2 ? 'odd' : 'even', get_header_classes($service_call)]) ?>" data-timestamp="<?= html($timestamp->getTimestamp()) ?>">
             <td class="<?= $whole_train_overtaken ? 'overtaken' : ''?>" rowspan="<?= html($portions_count) ?>"><?= show_short_term_planning($service_call) ?></td>
+            <td class="<?= $whole_train_overtaken ? 'overtaken' : ''?>" rowspan="<?= html($portions_count) ?>"><?= html(get_service_property($service_call, $query)->identity) ?></td>
             <td class="time <?=
             $query->connectingTime === null
                 ? ''
