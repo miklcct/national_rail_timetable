@@ -3,7 +3,10 @@ declare(strict_types=1);
 
 namespace Miklcct\NationalRailTimetable\Views\Components;
 
+use Miklcct\NationalRailTimetable\Views\ServiceView;
+use Miklcct\NationalRailTimetable\Views\ViewMode;
 use Miklcct\RailOpenTimetableData\DomainModels\Service;
+use Miklcct\RailOpenTimetableData\Enums\ShortTermPlanning;
 use Miklcct\RailOpenTimetableData\Models\ServiceProperty;
 use Miklcct\ThinPhpApp\View\PhpTemplate;
 use Psr\Http\Message\StreamFactoryInterface;
@@ -15,6 +18,8 @@ class ServiceInformation extends PhpTemplate {
         , protected readonly Service $service
         , protected readonly ServiceProperty $serviceProperty
         , protected readonly bool $wtt
+        , protected readonly ViewMode $fromViewMode
+        , protected readonly bool $permanentOnly
     ) {
         parent::__construct($streamFactory);
     }
@@ -36,5 +41,14 @@ class ServiceInformation extends PhpTemplate {
             }
         }
         return '<span class="train_number">' . html($main) . '</span>' . ' (Portion ' . implode(' & ', $portions) . ')';
+    }
+    
+    protected function getPermanentSwitchLink() : ?string {
+        return $this->service->shortTermPlanning === ShortTermPlanning::OVERLAY 
+            ? sprintf('<a href="%s">Tap here for the base schedule instead</a>', html(ServiceView::getServiceUrl($this->service->uid, $this->service->date, true, $this->fromViewMode, $this->wtt)))
+            : ($this->permanentOnly 
+                ? sprintf('<a href="%s">Tap here for the actual schedule on %s instead</a>', html(ServiceView::getServiceUrl($this->service->uid, $this->service->date, false, $this->fromViewMode, $this->wtt)), $this->service->date)
+                : null
+            );
     }
 }

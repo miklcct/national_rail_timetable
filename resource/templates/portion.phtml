@@ -70,7 +70,7 @@ foreach ($points as $i => $point) {
     
 <?php
         }
-        echo new ServiceInformation($this->getStreamFactory(), $this->portion, $point->serviceProperty, $this->wtt);
+        echo new ServiceInformation($this->getStreamFactory(), $this->portion, $point->serviceProperty, $this->wtt, $this->fromViewMode, $this->permanentOnly);
         
         if ($show_departure) {
 ?>

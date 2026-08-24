@@ -2,6 +2,8 @@
 declare(strict_types=1);
 
 use Miklcct\NationalRailTimetable\Views\Components\ServiceInformation;
+use Miklcct\NationalRailTimetable\Views\ServiceView;
+use Miklcct\RailOpenTimetableData\Enums\ShortTermPlanning;
 use function Miklcct\NationalRailTimetable\Views\show_service_property_icons;
 use function Miklcct\ThinPhpApp\Escaper\html;
 
@@ -50,6 +52,7 @@ use function Miklcct\ThinPhpApp\Escaper\html;
                             ]
                         )
                     ),
+                    $this->getPermanentSwitchLink(),
                     show_service_property_icons($this->serviceProperty),
                 ]
             )
