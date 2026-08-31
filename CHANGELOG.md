@@ -1,3 +1,6 @@
+## [3.4.1] - 2026-08-31
+* Fix TOC specific MCT not handled correctly
+
 ## [3.4.0] - 2026-08-24
 * Add a link to switch between permanent and actual service information
 

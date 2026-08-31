@@ -92,7 +92,7 @@ foreach ($query->timeType->isArrival() ? array_reverse($this->board->calls, true
             <td class="time <?=
             $query->connectingTime === null
                 ? ''
-                : ($service_call->isValidConnection($query->timeType, $query->connectingTime, $this->connectingToc ?? null) ? 'valid_connection' : 'invalid_connection')
+                : ($service_call->isValidConnection($query->timeType, $query->connectingTime, $query->connectingToc ?? null) ? 'valid_connection' : 'invalid_connection')
             ?> <?= $whole_train_overtaken ? 'overtaken' : ''?>" rowspan="<?= html($portions_count) ?>">
                 <?=
                 show_call_time($service_call, $query->timeType, $this->date, ServiceView::getServiceUrl($service_call->service->uid, $service_call->service->date, $query->permanentOnly, ViewMode::BOARD, !$this->query->timeType->isPublic()))
