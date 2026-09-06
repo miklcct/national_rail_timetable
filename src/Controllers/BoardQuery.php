@@ -5,6 +5,7 @@ namespace Miklcct\NationalRailTimetable\Controllers;
 
 use DateInterval;
 use DateTimeImmutable;
+use DateTimeZone;
 use InvalidArgumentException;
 use Miklcct\NationalRailTimetable\Exceptions\StationNotFound;
 use Miklcct\RailOpenTimetableData\Enums\TimeType;
@@ -17,6 +18,7 @@ use function array_map;
 
 readonly class BoardQuery {
     public ?array $signallingIdPrefixes;
+    public ?DateTimeImmutable $connectingTime;
 
     /**
      * @param bool $arrivalMode
@@ -37,7 +39,7 @@ readonly class BoardQuery {
         , public array $inverseFilter = []
         , public ?Date $date = null
         , public ?array $toc = null
-        , public ?DateTimeImmutable $connectingTime = null
+        , ?DateTimeImmutable $connectingTime = null
         , public ?string $connectingToc = null
         , public bool $permanentOnly = false
         , ?array $signallingIdPrefixes = null
@@ -55,7 +57,7 @@ readonly class BoardQuery {
         }
         unset($prefix);
         $this->signallingIdPrefixes = $signallingIdPrefixes;
-
+        $this->connectingTime = $connectingTime?->setTimezone(new DateTimeZone('Europe/London'));
     }
 
     public static function fromArray(array $query, LocationRepositoryInterface $location_repository) : static {
@@ -102,6 +104,9 @@ readonly class BoardQuery {
                 , static fn($item) => $item !== [] && $item !== ''
             );
         };
+        $connecting_date = $this->connectingTime !== null
+            ? Date::fromDateTimeInterface($this->connectingTime)
+            : null;
         return $filter(
             [
                 'station' => $this->station?->getCrsOrTiplocCode(),
@@ -115,7 +120,9 @@ readonly class BoardQuery {
                 ),
                 'date' => $this->date?->__toString() ?? '',
                 'toc' => $this->toc,
-                'connecting_time' => substr($this->connectingTime?->format('c') ?? '', 0, 16),
+                'connecting_time' => $connecting_date?->isBstEndDate() && $this->connectingTime?->format('G') === '1' 
+                    ? $this->connectingTime?->format('c') 
+                    : substr($this->connectingTime?->format('c') ?? '', 0, 16),
                 'connecting_toc' => $this->connectingTime === null ? '' : $this->connectingToc ?? '',
                 'prefix' => $this->signallingIdPrefixes,
             ] 

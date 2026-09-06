@@ -27,23 +27,23 @@ $station = $query->station;
 <?php
 if ($query->timeType->isArrival()) {
 ?>
-        <tr><th colspan="8"><a href="<?= $this->getDayOffsetLink(1) ?>">Next day</a></th></tr>
+        <tr><th colspan="10"><a href="<?= html($this->getDayOffsetLink(1)) ?>">Next day</a></th></tr>
 <?php
 } else {
 ?>
-        <tr><th colspan="8"><a href="<?= $this->getDayOffsetLink(-1) ?>">Previous day</a></th></tr>
+        <tr><th colspan="10"><a href="<?= html($this->getDayOffsetLink(-1)) ?>">Previous day</a></th></tr>
 <?php
 }
 ?>
         <tr>
             <th>STP</th>
             <th>ID</th>
-            <th>Time</th>
+            <th colspan="<?= html($this->date->isClockChangeDate() ? 2 : 1) ?>">Time</th>
             <th></th>
             <th>Pl.</th>
             <th>TOC</th>
             <th>Train no.</th>
-            <th><?= $query->timeType->isArrival() ? 'Origin' : 'Destination' ?></th>
+            <th><?= html($query->timeType->isArrival() ? 'Origin' : 'Destination') ?></th>
             <th>Calling at</th>
         </tr>
     </thead>
@@ -51,11 +51,11 @@ if ($query->timeType->isArrival()) {
 <?php
 if ($query->timeType->isArrival()) {
 ?>
-        <tr><th colspan="9"><a href="<?= $this->getDayOffsetLink(-1) ?>">Previous day</a></th></tr>
+        <tr><th colspan="10"><a href="<?= html($this->getDayOffsetLink(-1)) ?>">Previous day</a></th></tr>
 <?php
 } else {
 ?>
-        <tr><th colspan="9"><a href="<?= $this->getDayOffsetLink(1) ?>">Next day</a></th></tr>
+        <tr><th colspan="10"><a href="<?= html($this->getDayOffsetLink(1)) ?>">Next day</a></th></tr>
 <?php
 }
 ?>
@@ -98,6 +98,13 @@ foreach ($query->timeType->isArrival() ? array_reverse($this->board->calls, true
                 show_call_time($service_call, $query->timeType, $this->date, ServiceView::getServiceUrl($service_call->service->uid, $service_call->service->date, $query->permanentOnly, ViewMode::BOARD, !$this->query->timeType->isPublic()))
                 ?>
             </td>
+<?php
+    if ($this->date->isClockChangeDate()) {
+?>
+            <td class="<?= $whole_train_overtaken ? 'overtaken' : ''?>" rowspan="<?= html($portions_count) ?>"><?= html($service_call->service->getTimeZoneLabel()) ?></td>
+<?php
+    }
+?>
             <td class="<?= $whole_train_overtaken ? 'overtaken' : ''?>" rowspan="<?= html($portions_count) ?>"><?= show_facilities($service_call->service->mode, get_service_property($service_call, $query)) ?></td>
             <td class="<?= $whole_train_overtaken ? 'overtaken' : ''?>" rowspan="<?= html($portions_count) ?>"><?= html($service_call->timingPoint->platform) ?></td>
             <td class="<?= $whole_train_overtaken ? 'overtaken' : ''?>" rowspan="<?= html($portions_count) ?>"><?= show_toc($service_call->service->toc) ?></td>

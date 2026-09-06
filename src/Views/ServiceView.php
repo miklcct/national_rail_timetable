@@ -51,11 +51,13 @@ class ServiceView extends PhpTemplate {
     protected function getTitle() : string {
         $origin_point = array_first($this->originPortion->timingPoints);
         assert($origin_point instanceof OriginPoint);
+        $departure_time = $origin_point->getPublicOrWorkingDeparture();
         return sprintf(
-            '%s %s %s %s to %s'
+            '%s %s %s%s %s to %s'
             , $this->originPortion->date
             , substr($origin_point->serviceProperty->rsid, 0, 6)
-            , $origin_point->getPublicOrWorkingDeparture()
+            , $departure_time
+            , $this->originPortion->date->isClockChangeDate() && $departure_time->hours === 1 ? ' ' . $this->originPortion->getTimeZoneLabel() : ''
             , $origin_point->location->getShortName()
             , implode(' and ', array_map(static fn(Service $service) => array_last($service->timingPoints)->location->getShortName(), $this->service->getDestinationPortions()))
         );

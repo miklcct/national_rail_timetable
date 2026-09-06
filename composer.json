@@ -15,7 +15,7 @@
         "psr/simple-cache": "^1.0",
         "symfony/cache": "^6.1",
         "filp/whoops": "^2.14",
-        "miklcct/rail_open_timetable_data": "^2.0",
+        "miklcct/rail_open_timetable_data": "^2.4.0",
         "monolog/monolog": "^3.10"
     },
     "require-dev" : {

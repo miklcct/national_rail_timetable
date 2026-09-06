@@ -1,3 +1,6 @@
+## [3.5.0] - 2026-09-06
+* Show time zone labels on clock change days
+
 ## [3.4.1] - 2026-08-31
 * Fix TOC specific MCT not handled correctly
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 use Miklcct\NationalRailTimetable\Views\Components\ServiceInformation;
 use Miklcct\NationalRailTimetable\Views\ServiceView;
 use Miklcct\RailOpenTimetableData\Enums\ShortTermPlanning;
+use Miklcct\RailOpenTimetableData\Enums\TimeType;
 use function Miklcct\NationalRailTimetable\Views\show_service_property_icons;
 use function Miklcct\ThinPhpApp\Escaper\html;
 
@@ -54,6 +55,11 @@ use function Miklcct\ThinPhpApp\Escaper\html;
                     ),
                     $this->getPermanentSwitchLink(),
                     show_service_property_icons($this->serviceProperty),
+                    $this->service->date->isClockChangeDate() 
+                        && array_first($this->service->timingPoints)->getTime(TimeType::WORKING_DEPARTURE)->hours < 2 
+                        && array_last($this->service->timingPoints)->getTime(TimeType::WORKING_ARRIVAL)->hours >= 1
+                        ? "This service operates in " . $this->service->getTimeZoneLabel() . "."
+                        : null,
                 ]
             )
         )
