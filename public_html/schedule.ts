@@ -3,7 +3,7 @@ import './schedule.css';
 import {initialise_form} from './form';
 
 const query = new URLSearchParams(window.location.search.substring(1));
-const mode = query.get('mode');
+const time_type = query.get('time_type');
 // FIXME: doesn't work properly if the browser is in another time zone
 const connecting_time_string = query.get('connecting_time');
 const reference_timestamp = (
@@ -11,13 +11,14 @@ const reference_timestamp = (
         ? new Date(connecting_time_string)
         : new Date()
 ).getTime() / 1000;
+const is_arrival = time_type?.includes('arrival') ?? false;
 
 // departure board
 const $rows = $('tr[data-timestamp]');
 const $filtered_rows = $rows.filter(
     function () {
         const timestamp = Number($(this).attr('data-timestamp'));
-        return mode === 'arrivals' ? timestamp <= reference_timestamp : timestamp >= reference_timestamp;
+        return is_arrival ? timestamp <= reference_timestamp : timestamp >= reference_timestamp;
     }
 );
 ($filtered_rows.length ? $filtered_rows : $rows.last())[0]?.scrollIntoView(true);
@@ -29,16 +30,16 @@ $('.container').each(
         const $filtered_columns = $columns.filter(
             function () {
                 const timestamp = Number($(this).attr('data-timestamp'));
-                return mode === 'arrivals' ? timestamp > reference_timestamp : timestamp >= reference_timestamp;
+                return is_arrival ? timestamp > reference_timestamp : timestamp >= reference_timestamp;
             }
         );
         const element = ($filtered_columns.length ? $filtered_columns : $columns.last())[0];
         if (element) {
             this.scrollLeft = element.offsetLeft - (
-                mode === 'arrivals' ? this.offsetWidth : $(this).find('th:first-child')[0].offsetWidth
+                is_arrival ? this.offsetWidth : $(this).find('th:first-child')[0].offsetWidth
             );
         }
-        if (mode === 'arrivals') {
+        if (is_arrival) {
             this.scrollTop = $(this).find('tbody')[0].offsetHeight;
         }
     }

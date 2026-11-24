@@ -1,3 +1,6 @@
+## [3.5.1] - 2026-11-24
+* Fix automatic scrolling of arrival boards
+
 ## [3.5.0] - 2026-09-06
 * Show time zone labels on clock change days
 
