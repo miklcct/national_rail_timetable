@@ -171,10 +171,13 @@
       <path value="$PROJECT_DIR$/../rail_open_timetable_data/vendor/sebastian/environment" />
       <path value="$PROJECT_DIR$/../rail_open_timetable_data/vendor/sebastian/code-unit-reverse-lookup" />
       <path value="$PROJECT_DIR$/../rail_open_timetable_data/vendor/nikic/php-parser" />
+      <path value="$PROJECT_DIR$/vendor/symfony/polyfill-php84" />
       <path value="$PROJECT_DIR$/vendor/miklcct/rail_open_timetable_data" />
     </include_path>
   </component>
-  <component name="PhpProjectSharedConfiguration" php_language_level="8.4" />
+  <component name="PhpProjectSharedConfiguration" php_language_level="8.4">
+    <option name="suggestChangeDefaultLanguageLevel" value="false" />
+  </component>
   <component name="PhpStanOptionsConfiguration">
     <option name="transferred" value="true" />
   </component>
